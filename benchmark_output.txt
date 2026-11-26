@@ -1,0 +1,52 @@
+"C:\Users\Daniyal Shynbay\AppData\Local\Programs\Python\Python313\python.exe" "C:\Users\Daniyal Shynbay\Desktop\SDU 7 Semester\Parallel Computing\13 week pracitce\openmp_lab_230103158.py" 
+Backend: omp | Logical Cores: 12 | Student: 230103158
+Params -> N_T1=4000886, BINS_T1=63, ITERS_T2=37750000, PAD_STRIDE=32, ROWS_T3=12112, SKEW_MOD=47, GRID=(448x608), OMEGA=1.8700
+
+=== TASK 1: RACE-CONDITION FORENSICS & THREAD-PRIVATE REDUCTION ===
+  [Buggy 8T Run 01] Lost updates: 418,249 | Max bin discrepancy: 6,827
+  [Buggy 8T Run 02] Lost updates: 444,692 | Max bin discrepancy: 7,236
+  [Buggy 8T Run 03] Lost updates: 264,245 | Max bin discrepancy: 4,357
+  [Buggy 8T Run 04] Lost updates: 419,735 | Max bin discrepancy: 6,849
+  [Buggy 8T Run 05] Lost updates: 645,446 | Max bin discrepancy: 10,502
+  [Buggy 8T Run 06] Lost updates: 666,927 | Max bin discrepancy: 10,907
+  [Buggy 8T Run 07] Lost updates: 786,887 | Max bin discrepancy: 12,773
+  [Buggy 8T Run 08] Lost updates: 436,272 | Max bin discrepancy: 7,152
+  [Buggy 8T Run 09] Lost updates: 606,180 | Max bin discrepancy: 9,942
+  [Buggy 8T Run 10] Lost updates: 528,101 | Max bin discrepancy: 8,586
+
+  [Safe Thread-Private Reduction Verification]
+  Threads=1: Time=59.36 ms | Active Workers=1/1 | Hits=[4000886]
+  Threads=2: Time=73.03 ms | Active Workers=2/2 | Hits=[2000443, 2000443]
+  Threads=4: Time=180.26 ms | Active Workers=4/4 | Hits=[1000222, 1000222, 1000221, 1000221]
+  Threads=8: Time=318.82 ms | Active Workers=8/8 | Hits=[500111, 500111, 500111, 500111, 500111, 500111, 500110, 500110]
+
+=== TASK 2: CACHE-LINE FALSE SHARING & STRIDE PADDING ===
+  Threads=1: Unpadded=41.99 ms | Padded=42.97 ms | Speedup=0.98x
+  Threads=2: Unpadded=43.71 ms | Padded=43.14 ms | Speedup=1.01x
+  Threads=4: Unpadded=45.36 ms | Padded=45.39 ms | Speedup=1.00x
+  Threads=8: Unpadded=61.35 ms | Padded=53.52 ms | Speedup=1.15x
+  -> 8-Thread Cache-Line Padding Speedup: 1.15x
+
+=== TASK 3: IRREGULAR WORKLOAD SKEW & DYNAMIC CHUNK-STEALING ===
+  Threads=1: Static=102.32 ms (Imbalance=1.000x) | Balanced=106.81 ms (Imbalance=1.000x) | MaxDiff=0.00e+00
+  Threads=2: Static=53.34 ms (Imbalance=1.000x) | Balanced=53.21 ms (Imbalance=1.002x) | MaxDiff=0.00e+00
+  Threads=4: Static=27.45 ms (Imbalance=1.004x) | Balanced=32.08 ms (Imbalance=1.007x) | MaxDiff=0.00e+00
+  Threads=8: Static=27.82 ms (Imbalance=1.006x) | Balanced=26.89 ms (Imbalance=1.013x) | MaxDiff=0.00e+00
+
+=== TASK 4: PARALLEL RED-BLACK SOR WAVEFRONT PDE SOLVER ===
+  Threads=1: Time=218.49 ms | Speedup=1.00x | FinalResidual=5.007e-02 | MaxDiffVs1T=0.00e+00
+  Threads=2: Time=111.27 ms | Speedup=1.96x | FinalResidual=5.007e-02 | MaxDiffVs1T=0.00e+00
+  Threads=4: Time=64.21 ms | Speedup=3.40x | FinalResidual=5.007e-02 | MaxDiffVs1T=0.00e+00
+  Threads=8: Time=70.25 ms | Speedup=3.11x | FinalResidual=5.007e-02 | MaxDiffVs1T=0.00e+00
+
+=== OPENMP PYTHON LAB VERIFICATION BUNDLE ===
+{
+  "instructor": "Instructor - Sufyan bin Uzayr",
+  "student_name": "Daniyal Shynbay",
+  "student_id": 230103158,
+  "omp_layer": "omp",
+  "cpu_cores": 12,
+  "verification_digest": "7B78FCB6A27EA9FD7E70"
+}
+
+Process finished with exit code 0
